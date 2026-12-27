@@ -29,7 +29,6 @@ const themeOptions = [
       <!-- Logo pill -->
       <a
         href={`${base}#home`}
-        aria-label="Hassan — home"
         class="pointer-events-auto group inline-flex items-center gap-2.5 px-2 pr-4 py-1.5 rounded-full bg-white/85 dark:bg-gray-900/85 backdrop-blur-xl border border-gray-200 dark:border-gray-800 shadow-[0_4px_20px_-4px_rgb(0,0,0,0.08)] dark:shadow-[0_4px_20px_-4px_rgb(0,0,0,0.5)] hover:shadow-lg transition-all duration-300"
       >
         <span
@@ -40,6 +39,7 @@ const themeOptions = [
         <span class="text-sm font-semibold text-gray-900 dark:text-white tracking-tight">
           Hassan
         </span>
+        <span class="sr-only"> — home</span>
       </a>
 
       <!-- Centered Nav pill (desktop) -->
@@ -380,6 +380,9 @@ const themeOptions = [
   // Reflect the current preference across every switch (desktop + mobile) and slide
   // each indicator onto its active option.
   function syncThemeUI(preference: string) {
+    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+    const measurements: { indicator: HTMLElement; option: HTMLButtonElement }[] = [];
+
     themeSwitches.forEach((sw) => {
       const options = sw.querySelectorAll<HTMLButtonElement>("[data-theme-option]");
       const indicator = sw.querySelector<HTMLElement>("[data-theme-indicator]");
@@ -393,12 +396,31 @@ const themeOptions = [
         if (isActive) active = opt;
       });
 
-      if (indicator && active) {
-        const el = active as HTMLButtonElement;
-        indicator.style.width = `${el.offsetWidth}px`;
-        indicator.style.transform = `translateX(${el.offsetLeft}px)`;
-        indicator.dataset.ready = "true";
+      const isMobileSwitch = sw.closest("#mobile-menu") !== null;
+      const isVisible = isMobileSwitch
+        ? !isDesktop && mobileMenu?.dataset.open === "true"
+        : isDesktop;
+
+      if (!isVisible) {
+        if (indicator) indicator.dataset.ready = "false";
+        return;
       }
+
+      if (indicator && active) {
+        measurements.push({ indicator, option: active });
+      }
+    });
+
+    const positions = measurements.map(({ indicator, option }) => ({
+      indicator,
+      width: option.offsetWidth,
+      left: option.offsetLeft,
+    }));
+
+    positions.forEach(({ indicator, width, left }) => {
+      indicator.style.width = `${width}px`;
+      indicator.style.transform = `translateX(${left}px)`;
+      indicator.dataset.ready = "true";
     });
   }
 

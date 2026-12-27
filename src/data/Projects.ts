@@ -1,5 +1,6 @@
 export interface Project {
     name: string;
+    seoTitle: string;
     description: string;
     href: string;
     tags: string[];
@@ -21,6 +22,7 @@ export interface ProjectDetails {
 export const projects: Project[] = [
     {
         name: "Devvoir",
+        seoTitle: "Devvoir — AI GitHub Report Generator | Hassan Ur Rahman",
         description:
             "Devvoir is an AI-powered tool that turns your GitHub pull requests into polished standup, technical, or executive reports in seconds, for any date range.",
         href: "https://app.devvoir.com",
@@ -105,6 +107,7 @@ export const projects: Project[] = [
     },
     {
         name: "DropShop",
+        seoTitle: "DropShop — Next.js eCommerce Store | Hassan Ur Rahman",
         description:
             "DropShop is a full-stack eCommerce store with Safepay checkout, variant-level inventory, order status tracking, and an AI assistant that drafts product listings.",
         href: "https://drop-shop-shopify.vercel.app/",
@@ -183,6 +186,7 @@ export const projects: Project[] = [
     },
     {
         name: "Dairify",
+        seoTitle: "Dairify — Dairy Milk Ledger App | Hassan Ur Rahman",
         description:
             "Dairify is a bookkeeping app for milk-trading dairy businesses that records daily morning and evening sales and purchases, payments, party balances, and expenses.",
         href: "https://dairify.hssnurrahman.workers.dev/",
@@ -260,6 +264,7 @@ export const projects: Project[] = [
     },
     {
         name: "LedgerFlow",
+        seoTitle: "LedgerFlow — Debt & Credit Ledger App | Hassan Ur Rahman",
         description:
             "LedgerFlow is a debt and credit book for small business owners. Manage multiple businesses, track customer-wise credit and debit with running balances, and share PDF statements on WhatsApp. The core ledger works offline, with PIN or biometric lock, due-date reminders, CSV export, backups, and dark mode.",
         href: "https://play.google.com/store/apps/details?id=com.ledgerflow.app&hl=en",
@@ -338,6 +343,7 @@ export const projects: Project[] = [
     },
     {
         name: "KitchenKeep",
+        seoTitle: "KitchenKeep — Grocery List & Spending App | Hassan Ur Rahman",
         description:
             "A smart grocery list app with a focused in-store mode, reusable list templates, spending tracking, and restock suggestions based on your purchase history.",
         href: "https://play.google.com/store/apps/details?id=com.kitchenkeep.app",
@@ -414,6 +420,7 @@ export const projects: Project[] = [
     },
     {
         name: "Quivora Chat",
+        seoTitle: "Quivora Chat — Multi-Model AI Chat App | Hassan Ur Rahman",
         description:
             "Chat with Gemini, Claude, and GPT-4o in one app, and analyze photos and documents in your conversations. A simple, modern AI chat app for students, professionals, and creative minds.",
         href: "https://play.google.com/store/apps/details?id=com.quivora.chat&hl=en",

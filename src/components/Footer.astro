@@ -80,18 +80,19 @@ const email = "contact@hssan.dev";
     <div class="py-14 grid md:grid-cols-12 gap-10">
       <!-- Brand -->
       <div class="md:col-span-5 space-y-4">
-        <a href={`${base}#home`} class="group inline-flex items-center gap-2.5" aria-label="Hassan — top">
+        <a href={`${base}#home`} class="group inline-flex items-center gap-2.5">
           <span
             class="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-gray-900 font-bold transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
           >
             H
           </span>
           <span class="text-xl font-semibold text-white">Hassan</span>
+          <span class="sr-only"> — back to top</span>
         </a>
         <p class="text-sm text-gray-400 max-w-sm leading-relaxed">
           Full-stack developer building web and mobile products with clean code and thoughtful UX.
         </p>
-        <div class="flex items-center gap-2 pt-2 text-xs text-gray-500">
+        <div class="flex items-center gap-2 pt-2 text-xs text-gray-400">
           <span class="relative flex h-2 w-2">
             <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -102,9 +103,9 @@ const email = "contact@hssan.dev";
 
       <!-- Quick Links -->
       <nav class="md:col-span-3" aria-label="Footer navigation">
-        <h4 class="text-xs uppercase tracking-[0.2em] font-semibold text-gray-500 mb-4">
+        <h3 class="text-xs uppercase tracking-[0.2em] font-semibold text-gray-400 mb-4">
           Navigate
-        </h4>
+        </h3>
         <ul class="space-y-2.5 list-none p-0 m-0">
           {
             quickLinks.map((link) => (
@@ -124,9 +125,9 @@ const email = "contact@hssan.dev";
 
       <!-- Connect -->
       <div class="md:col-span-4">
-        <h4 class="text-xs uppercase tracking-[0.2em] font-semibold text-gray-500 mb-4">
+        <h3 class="text-xs uppercase tracking-[0.2em] font-semibold text-gray-400 mb-4">
           Connect
-        </h4>
+        </h3>
         <div class="flex flex-wrap gap-2 mb-5">
           {
             socials.map((s) => (
@@ -142,7 +143,7 @@ const email = "contact@hssan.dev";
             ))
           }
         </div>
-        <p class="text-xs text-gray-500 leading-relaxed">
+        <p class="text-xs text-gray-400 leading-relaxed">
           Based in Rawalpindi, Pakistan (PKT · UTC+5) — open to remote work worldwide.
         </p>
       </div>
@@ -152,10 +153,10 @@ const email = "contact@hssan.dev";
     <div
       class="py-6 border-t border-gray-900 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs"
     >
-      <p class="text-gray-500">
+      <p class="text-gray-400">
         © {currentYear} Hassan Ur Rahman. All rights reserved.
       </p>
-      <div class="flex items-center gap-4 text-gray-500">
+      <div class="flex items-center gap-4 text-gray-400">
         <span class="inline-flex items-center gap-1.5">
           Built with
           <a
@@ -181,7 +182,7 @@ const email = "contact@hssan.dev";
         <a
           href={`${base}#home`}
           aria-label="Back to top"
-          class="group inline-flex items-center gap-1.5 text-gray-500 hover:text-white transition-colors"
+          class="group inline-flex items-center gap-1.5 text-gray-400 hover:text-white transition-colors"
         >
           Back to top
           <span
